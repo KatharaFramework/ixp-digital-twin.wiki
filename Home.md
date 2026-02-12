@@ -355,6 +355,12 @@ If all checks pass, the customer is compliant with the IXP's technical rules and
 
 ![Passed quarantine checks](assets/images/passed-checks.png)
 
+## Keep The Digital Twin Updated
+
+To ensure your Digital Twin remains an accurate representation of your production IXP, it needs to stay synchronized with changes in peering configurations, route server settings, and routing state. This includes updates to customer peerings, route server configuration changes, and periodic RIB refreshes to maintain consistency.
+
+For a detailed walkthrough of how to implement a systematic synchronization procedure, see [Synchronization Procedure](synchronization-procedure.md). 
+
 ## Conclusion
 
 We now have a complete workflow to model our IXP, validate route server behavior, and test customer compliance before production onboarding. Use the digital twin to iterate safely on route server configurations and quarantine policies, then deploy changes to the live infrastructure with confidence.
