@@ -156,7 +156,7 @@ This section defines how the digital twin learns about the peering relationships
 **Peering Configuration Type**: Choose the format of our peering data. Two options are available:
 
 - `raw_json`: For manually created JSON files with peering information, as shown earlier.
-- `ixp_manager`: For JSON exports from IXP Manager (a common IXP management system).
+- `ixp_manager`: For JSON exports from IXP Manager (a common IXP management system). For more details, refer [here](ixp-manager-peerings.md).
 
 For our tutorial, select `raw_json` since we created a simple JSON file with our customer information.
 
