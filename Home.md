@@ -1,5 +1,3 @@
-Welcome to the ixp-digital-twin wiki!
-
 ## Introduction
 
 The IXP Digital Twin project was developed in collaboration with NAMEX to provide a lightweight and easy-to-use tool for testing route server configurations and ensuring customer compliance with technical rules before connecting them to the IXP fabric.
