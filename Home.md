@@ -279,6 +279,8 @@ After saving the configuration, start the digital twin from the dashboard. The d
 
 When the digital twin is running, the dashboard displays a live status so you can verify that the route server containers and quarantine checks are operating correctly.
 
+![Digital Twin Started](assets/images/digital-twin-started.png)
+
 ### Verifying the Digital Twin
 
 #### RIB Comparison
