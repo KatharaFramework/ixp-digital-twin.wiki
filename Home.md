@@ -11,7 +11,7 @@ The tutorial starts with a Kathará lab emulating a small IXP and uses the dashb
 
 Our small IXP comprises three customers connected to an IPv4-only route server. The topology is shown in the following figure.
 
-![IXP topology diagram](assets/topology.png)
+![IXP topology diagram](assets/images/topology.png)
 
 The route server (RSv4) runs the BIRD daemon. The three customers (AS1, AS2, AS3) run FRR. Their configurations are tweaked to provide realistic AS paths in the route announcements.
 
@@ -74,7 +74,7 @@ kathara lstart
 
 This command starts the Kathará network scenario, opening a terminal for each device. 
 
-![Kathará lstart terminal output](assets/lstart.png)
+![Kathará lstart terminal output](assets/images/lstart.png)
 
 Select the `rsv4` terminal (opened by the previous command) and execute:
 
@@ -84,7 +84,7 @@ cat /etc/bird/bird.conf > /shared/bird.conf
 
 This command dumps the running configuration to the `shared` directory.
 
-The `shared` directory is a special Kathará directory shared with the host machine. After running the command, you will find the [bird.conf](assets/bird.conf) file in the `ixp-lab/shared` directory on your host.
+The `shared` directory is a special Kathará directory shared with the host machine. After running the command, you will find the [bird.conf](assets/ixp-lab/rsv4/etc/bird/bird.conf) file in the `ixp-lab/shared` directory on your host.
 
 Similarly, dump the routes from the route server:
 
@@ -125,11 +125,11 @@ After Docker Compose starts, access the dashboard at [http://localhost:5174/](ht
 
 On the first run, no configuration file exists for your digital twin. The dashboard indicates this with a `Configuration Missing` status.
 
-![Dashboard with Configuration Missing status](assets/dashboard-first-start.png)
+![Dashboard with Configuration Missing status](assets/images/dashboard-first-start.png)
 
 To start configuring the digital twin, click the `Configure` button to open the configuration page.
 
-![Dashboard configuration page](assets/config-page.png)
+![Dashboard configuration page](assets/images/config-page.png)
 
 ## Configuring the Dashboard
 
@@ -147,7 +147,7 @@ The Basic Settings section contains fundamental information about your IXP scena
 
 **Peering LAN IPv6**: The IPv6 subnet where customers peer (if applicable). For IPv6-only or dual-stack deployments, enter the appropriate IPv6 prefix. In this example, leave this field empty since only IPv4 is used.
 
-![Basic Settings](assets/basic-settings.png)
+![Basic Settings](assets/images/basic-settings.png)
 
 ### Peering Configuration
 
@@ -162,7 +162,7 @@ For our tutorial, select `raw_json` since we created a simple JSON file with our
 
 **Peering Configuration Path**: Upload the file containing our peering data. Click the dropdown to see available files, or use the upload button (📤) to add a new file. The dashboard lists all JSON files in the resources directory.
 
-![Peering configuration section](assets/peering-configuration.png)
+![Peering configuration section](assets/images/peering-configuration.png)
 
 ### RIB Dumps
 
@@ -181,7 +181,7 @@ For our tutorial, select `bird` since we're using the BIRD daemon.
 
 Once you've uploaded these files, they appear in the dropdown for easy selection.
 
-![RIB dump configuration section](assets/rib-dump.png)
+![RIB dump configuration section](assets/images/rib-dump.png)
 
 ### Route Servers
 
@@ -206,7 +206,7 @@ In the digital twin architecture, IPv4 and IPv6 route servers run in separate co
 
 Click "Add Route Server" to add multiple route servers if your IXP has redundancy or dual-stack IPv4/IPv6 route servers.
 
-![Route server configuration section](assets/rs-config.png)
+![Route server configuration section](assets/images/rs-config.png)
 
 ### RPKI Servers
 
@@ -253,7 +253,7 @@ For a complete setup, we would typically enable all the actions to ensure compre
 
 Configure the checks as shown in the figure below.
 
-![Quarantine configuration section](assets/quarantine-config.png)
+![Quarantine configuration section](assets/images/quarantine-config.png)
 
 ## Saving Our Configuration
 
@@ -286,17 +286,17 @@ The RIB Comparison tool verifies that routes in the emulated route server match 
 
 If the configuration is correct, no differences should be reported.
 
-![RIB Comparison with no differences](assets/rib-comparison.png)
+![RIB Comparison with no differences](assets/images/rib-comparison.png)
 
 If discrepancies are found, the tool displays them for further investigation and debugging.
 
-![RIB Comparison showing detected differences](assets/rib-differences.png)
+![RIB Comparison showing detected differences](assets/images/rib-differences.png)
 
 
 #### Device Statistics
 Once the digital twin is running, the **Device Statistics** section appears. It provides a quick overview of the emulated devices, showing per-device metrics such as running status, CPU and memory usage, and basic network counters. Use this view to confirm that route servers and customers are running and to spot abnormal resource usage while running tests or quarantine checks. We can also execute commands (with the `exec` button), though it is usually better to log into the container directly with Docker.
 
-![Devices' Statistics](assets/stats.png)
+![Devices' Statistics](assets/images/stats.png)
 
 ## Setting Up the Quarantine Dashboard
 The quarantine dashboard is a separate web interface that helps us monitor and test customer onboarding. It connects to the digital twin backend and uses the same configuration we already saved.
@@ -321,7 +321,7 @@ This command builds the images and starts the backend, frontend, and reverse pro
 
 Open our browser at the URL shown in the compose output (typically [http://localhost:5173/](http://localhost:5173/)). Verify that the digital twin status is **Running**. From here, we can create test sessions, run the selected quarantine actions, and inspect results for each customer.
 
-![Quarantine dashboard overview](assets/quarantine-dashboard.png)
+![Quarantine dashboard overview](assets/images/quarantine-dashboard.png)
 
 ## Using the Quarantine Dashboard
 
@@ -345,15 +345,15 @@ In this tutorial, we execute the checks on AS3, assuming it is a new customer.
 
 2. Run the quarantine checks. This executes all checks we enabled in the configuration (ping, BGP session, RIB validation, etc.).
 
-![Quarantine checks form](assets/quarantine-checks.png)
+![Quarantine checks form](assets/images/quarantine-checks.png)
 
 All checks should pass except one, which signals that an IP is in a private range (even though `192.0.2.0/24` is not truly private, but reserved for documentation). This check should not fail if you use a public prefix for your fabric.
 
-![Failed quarantine checks](assets/failed-checks.png)
+![Failed quarantine checks](assets/images/failed-checks.png)
 
 If all checks pass, the customer is compliant with the IXP's technical rules and can be safely connected to the production network.
 
-![Passed quarantine checks](assets/passed-checks.png)
+![Passed quarantine checks](assets/images/passed-checks.png)
 
 ## Conclusion
 
