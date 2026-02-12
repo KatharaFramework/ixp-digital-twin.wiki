@@ -359,7 +359,7 @@ If all checks pass, the customer is compliant with the IXP's technical rules and
 
 To ensure your Digital Twin remains an accurate representation of your production IXP, it needs to stay synchronized with changes in peering configurations, route server settings, and routing state. This includes updates to customer peerings, route server configuration changes, and periodic RIB refreshes to maintain consistency.
 
-For a detailed walkthrough of how to implement a systematic synchronization procedure, see [Synchronization Procedure](synchronization-procedure.md). 
+For a detailed walkthrough of how to implement a systematic synchronization procedure, see [Synchronization Procedure](Synchronization-Procedure.md). 
 
 ## Conclusion
 
