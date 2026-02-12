@@ -1,0 +1,6 @@
+ip address add 192.0.2.10/24 dev eth0
+
+mkdir -p /usr/local/var/log
+chown bird:bird /usr/local/var/log
+sleep 3
+/etc/init.d/bird start

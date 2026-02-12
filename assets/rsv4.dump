@@ -1,0 +1,74 @@
+BIRD 2.0.8 ready.
+Table master4:
+100.3.1.0/24         unicast [as3 13:56:13.801] * (100) [AS301i]
+	via 192.0.2.3 on eth0
+	Type: BGP univ
+	BGP.origin: IGP
+	BGP.as_path: 3 300 301
+	BGP.next_hop: 192.0.2.3
+	BGP.med: 0
+	BGP.local_pref: 100
+100.3.2.0/24         unicast [as3 13:56:13.801] * (100) [AS302i]
+	via 192.0.2.3 on eth0
+	Type: BGP univ
+	BGP.origin: IGP
+	BGP.as_path: 3 300 302
+	BGP.next_hop: 192.0.2.3
+	BGP.med: 0
+	BGP.local_pref: 100
+100.1.3.0/24         unicast [as1 13:56:12.969] * (100) [AS103i]
+	via 192.0.2.1 on eth0
+	Type: BGP univ
+	BGP.origin: IGP
+	BGP.as_path: 1 100 103
+	BGP.next_hop: 192.0.2.1
+	BGP.med: 0
+	BGP.local_pref: 100
+100.1.1.0/24         unicast [as1 13:56:12.969] * (100) [AS101i]
+	via 192.0.2.1 on eth0
+	Type: BGP univ
+	BGP.origin: IGP
+	BGP.as_path: 1 100 101
+	BGP.next_hop: 192.0.2.1
+	BGP.med: 0
+	BGP.local_pref: 100
+100.1.2.0/24         unicast [as1 13:56:12.969] * (100) [AS102i]
+	via 192.0.2.1 on eth0
+	Type: BGP univ
+	BGP.origin: IGP
+	BGP.as_path: 1 100 102
+	BGP.next_hop: 192.0.2.1
+	BGP.med: 0
+	BGP.local_pref: 100
+100.2.3.0/24         unicast [as2 13:56:13.993] * (100) [AS203i]
+	via 192.0.2.2 on eth0
+	Type: BGP univ
+	BGP.origin: IGP
+	BGP.as_path: 2 200 203
+	BGP.next_hop: 192.0.2.2
+	BGP.med: 0
+	BGP.local_pref: 100
+100.2.1.0/24         unicast [as2 13:56:13.993] * (100) [AS201i]
+	via 192.0.2.2 on eth0
+	Type: BGP univ
+	BGP.origin: IGP
+	BGP.as_path: 2 200 201
+	BGP.next_hop: 192.0.2.2
+	BGP.med: 0
+	BGP.local_pref: 100
+100.2.2.0/24         unicast [as2 13:56:13.993] * (100) [AS202i]
+	via 192.0.2.2 on eth0
+	Type: BGP univ
+	BGP.origin: IGP
+	BGP.as_path: 2 200 202
+	BGP.next_hop: 192.0.2.2
+	BGP.med: 0
+	BGP.local_pref: 100
+100.3.3.0/24         unicast [as3 13:56:13.801] * (100) [AS303i]
+	via 192.0.2.3 on eth0
+	Type: BGP univ
+	BGP.origin: IGP
+	BGP.as_path: 3 300 303
+	BGP.next_hop: 192.0.2.3
+	BGP.med: 0
+	BGP.local_pref: 100
