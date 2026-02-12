@@ -283,18 +283,22 @@ When the digital twin is running, the dashboard displays a live status so you ca
 
 ### Verifying the Digital Twin
 
-Once the digital twin is running, verify its behavior:
+#### RIB Comparison
+The RIB Comparison tool verifies that routes in the emulated route server match the RIB dump we uploaded. To run a comparison, open the **RIB Comparison** section, select the route server (e.g., `rsv4` for IPv4), and click **Run Comparison**. The dashboard highlights any missing or extra routes, validating that the digital twin accurately reproduces the production routing state.
 
-- Ensure the route server containers are running and have the expected configuration files mounted.
-- Verify the RIB in the emulated route server matches the uploaded configuration using the RIB Comparison tool, which computes differences between the running emulation and the uploaded configuration.
+If the configuration is correct, no differences should be reported.
 
-### RIB Comparison
-The RIB Comparison tool verifies that routes in the emulated route server match the RIB dump we uploaded. Open the **RIB Comparison** section, select the route server to inspect (for IPv4 in this tutorial, choose `rsv4`), and run the comparison. The dashboard highlights any missing or extra routes, allowing us to validate that the digital twin faithfully reproduces the production routing state.
+![RIB Comparison with no differences](assets/rib-comparison.png)
 
-If everything is working correctly, no differences should be reported.
+If discrepancies are found, the tool displays them for further investigation and debugging.
 
-### Device Statistics
+![RIB Comparison showing detected differences](assets/rib-differences.png)
+
+
+#### Device Statistics
 Once the digital twin is running, the **Device Statistics** section appears. It provides a quick overview of the emulated devices, showing per-device metrics such as running status, CPU and memory usage, and basic network counters. Use this view to confirm that route servers and customers are running and to spot abnormal resource usage while running tests or quarantine checks. We can also execute commands (with the `exec` button), though it is usually better to log into the container directly with Docker.
+
+![Devices' Statistics](assets/stats.png)
 
 ## Setting Up the Quarantine Dashboard
 The quarantine dashboard is a separate web interface that helps us monitor and test customer onboarding. It connects to the digital twin backend and uses the same configuration we already saved.
