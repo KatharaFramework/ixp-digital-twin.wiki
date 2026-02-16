@@ -15,6 +15,10 @@ Our small IXP comprises three customers connected to an IPv4-only route server. 
 
 The route server (RSv4) runs the BIRD daemon. The three customers (AS1, AS2, AS3) run FRR. Their configurations are tweaked to provide realistic AS paths in the route announcements.
 
+### Scope and Focus: Route Servers, Not Fabric
+It is important to note that the digital twin does not mirror the IXP’s physical fabric interconnections, the switches, VLANs, trunk links, and vendor-specific switching configurations that form the underlying infrastructure. Emulating the complete switching fabric would require running proprietary, resource-intensive virtual appliances, managing complex multi-vendor configurations, and building an environment that replicates every detail of the layer-2 topology. Such an approach would shift the focus entirely, transforming the digital twin from a lightweight routing validation tool into a full-scale data centre infrastructure replica.
+That is not the goal of this project. The digital twin is purpose-built to validate routing behaviour: BGP sessions, route filtering, prefix announcements, and policy enforcement at the route server level. The emulated peering LAN is a simple shared layer-2 segment – sufficient to establish BGP sessions and exchange routes – not a replica of production switching hardware. This design choice keeps the environment lightweight, fast to deploy, and focused on the operational risks that matter most to IXP operators: misconfigurations in route server policy, incorrect filters, and problematic customer announcements.
+
 
 ## Basic Configuration
 
