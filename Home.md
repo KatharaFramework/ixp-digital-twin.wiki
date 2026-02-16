@@ -194,7 +194,7 @@ In the digital twin architecture, IPv4 and IPv6 route servers run in separate co
 - `bird`: For BIRD BGP daemon
 - `open_bgpd`: For OpenBGPD
 
-**Docker Image**: The Docker image to use when launching the route server in the digital twin. This should match the version and software used in our production environment. The image encapsulates the BIRD daemon and necessary tools for BGP route processing. For example: `kathara/bird2-birdwatcher:2.0.8`.
+**Docker Image**: The Docker image to use when launching the route server in the digital twin. This should match the version and software used in our production environment. The image encapsulates the BIRD daemon and necessary tools for BGP route processing. For example: `kathara/bird2-birdwatcher:2.0.8`. We ship several Docker images such as BIRD2, BIRD3, and OpenBGPD. The [repository](https://github.com/KatharaFramework/Docker-Images/tree/develop) allows building them with different software versions by simply running a makefile.
 
 **AS Number**: The Autonomous System number of the route server. In this example, use `10`.
 
