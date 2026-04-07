@@ -10,8 +10,8 @@ Before installing the IXP Digital Twin, ensure you have:
 - **Git** for cloning repositories
 - **Kathará** (for network emulation) - [Installation instructions](https://www.kathara.org/install.html)
 - Sufficient system resources:
-  - Minimum: 4GB RAM, 2 CPU cores, 10GB disk space
-  - Recommended: 8GB RAM, 4 CPU cores, 20GB disk space
+    - Minimum: 4GB RAM, 2 CPU cores, 10GB disk space
+    - Recommended: 8GB RAM, 4 CPU cores, 20GB disk space
 
 ## Component Architecture
 
@@ -51,6 +51,7 @@ The main dashboard provides configuration and monitoring capabilities.
 cd ixp-digital-twin-dashboard
 docker compose -f docker-compose-dev.yml up --build
 ```
+
 Note: Use the `--build` flag only on the first run.
 
 The dashboard will be available at [http://localhost:5174/](http://localhost:5174/)
@@ -79,6 +80,7 @@ The quarantine dashboard manages customer onboarding and validation.
 cd ixp-quarantine-dashboard
 docker compose -f docker-compose-dev.yml up --build
 ```
+
 Note: Use the `--build` flag only on the first run.
 
 The quarantine dashboard will be available at [http://localhost:5173/](http://localhost:5173/)
@@ -95,14 +97,14 @@ For production deployments:
 cd ixp-digital-twin-dashboard
 docker compose up --build
 ```
+
 Note: Use the `--build` flag only on the first run.
 
 ## Docker Images
 
-The digital twin uses specialized Docker images for route servers. We ship several pre-built images:
+The digital twin uses specialized Docker images for route servers. We ship several pre-built images, for more details
+on the available images, please see the [Docker-Images repository](https://github.com/KatharaFramework/Docker-Images) or 
+the official [Docker Hub](https://hub.docker.com/u/kathara).
 
-- **BIRD2** - `kathara/bird2-birdwatcher:2.0.8`
-- **BIRD3** - `kathara/bird3-birdwatcher:3.0.0`
-- **OpenBGPD** - `kathara/openbgpd:latest`
-
-Refer to the [Docker Images repository](https://github.com/KatharaFramework/Docker-Images/tree/develop) for detailed build instructions.
+To build a custom Docker image (e.g., with a different version of Bird),
+see [Build a Custom Docker Image](Build-Custom-Docker-Image).
