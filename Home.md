@@ -4,8 +4,6 @@ The IXP Digital Twin project was developed in collaboration with NAMEX to provid
 testing route server configurations and ensuring customer compliance with technical rules before connecting them to the
 IXP fabric.
 
-We discussed the project in a [recent article](https://labs.ripe.net/author/marta-burocchi/building-a-secure-test-environment-for-an-ixp/).
-
 ## What is the IXP Digital Twin?
 
 The IXP Digital Twin is a purpose-built emulation platform to validate routing behavior: BGP sessions, route filtering,
@@ -41,3 +39,7 @@ misconfigurations, incorrect filters, and problematic customer announcements.
 - **[Quarantine Checks](Quarantine-Checks)** - All validation checks explained in detail
 - **[Download Peerings List From IXP Manager](Download-Peerings-List-From-IXP-Manager)** - Integration with IXP Manager
 - **[Synchronization Procedure](Synchronization-Procedure)** - Keeping digital twin synchronized with production
+
+### 📄 Other References
+- RIPE Labs - [Testing IXP Configurations Without Breaking Production: A Digital Twin Approach](https://labs.ripe.net/author/tcaiazzi/testing-ixp-configurations-without-breaking-production-a-digital-twin-approach/)
+- RIPE Labs - [Building a Secure Test Environment for an IXP](https://labs.ripe.net/author/marta-burocchi/building-a-secure-test-environment-for-an-ixp/)
