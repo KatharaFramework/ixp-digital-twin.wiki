@@ -58,7 +58,8 @@ Checks are organized into three categories:
 
 **Failure conditions:**
 
-- `Link from [RS name] to [participant IP] is not able to send 1500 bytes packets` — the number of echo replies does not match the number of echo requests.
+- `Link from [RS name] to [participant IP] is not able to send 1500 bytes packets` — the number of echo replies does not
+  match the number of echo requests.
 
 **Configuration:**
 
@@ -84,7 +85,8 @@ Checks are organized into three categories:
 
 **Failure conditions:**
 
-- `Candidate router replied to Proxy ARP from [RS name] for IPs [IP list]` — the participant MAC address replied to ARP requests for one or more of the configured `proxy_arp_ips`.
+- `Candidate router replied to Proxy ARP from [RS name] for IPs [IP list]` — the participant MAC address replied to ARP
+  requests for one or more of the configured `proxy_arp_ips`.
 
 **Configuration:**
 
@@ -117,9 +119,12 @@ Checks are organized into three categories:
 
 **Failure conditions:**
 
-- `Error in getting session information for IP [participant IP] from [RS name]` — the route server command failed, returned no output, or the remote AS could not be parsed.
-- `BGP Session to AS [ASN] is not up for IP [participant IP] from [RS name]` — the session has no uptime, meaning it is not established.
-- `BGP Session established to AS [actual AS] instead of AS [expected AS] for IP [participant IP] from [RS name]` — the negotiated remote AS does not match the participant ASN.
+- `Error in getting session information for IP [participant IP] from [RS name]` — the route server command failed,
+  returned no output, or the remote AS could not be parsed.
+- `BGP Session to AS [ASN] is not up for IP [participant IP] from [RS name]` — the session has no uptime, meaning it is
+  not established.
+- `BGP Session established to AS [actual AS] instead of AS [expected AS] for IP [participant IP] from [RS name]` — the
+  negotiated remote AS does not match the participant ASN.
 
 **Configuration:**
 
@@ -150,14 +155,21 @@ Checks are organized into three categories:
 
 **Failure conditions:**
 
-- `Error in getting session information for IP [participant IP] from [RS name]` — the route server command failed or returned no output.
+- `Error in getting session information for IP [participant IP] from [RS name]` — the route server command failed or
+  returned no output.
 - `RIB is empty for IP [participant IP] from [RS name]` — no prefixes are announced by the participant.
-- `# advertised prefixes (N) is more than # maximum prefixes (M) for IP [participant IP] from [RS name]` — the announced prefix count exceeds `max_rib_prefixes`.
-- `IP [participant IP] announced default route from [RS name]` — the participant is announcing the default route (`0.0.0.0/0` or `::/0`).
-- `Prefix [prefix] is in the private range for IP [participant IP] from [RS name]` — the participant is announcing a private prefix.
-- `Prefix [prefix] has [next hop] as nexthop for IP [participant IP] from [RS name]` — the next hop for a prefix does not match the participant IP address.
-- `Prefix [prefix] has AS Path [path] not starting with [ASN] from [RS name]` — the participant ASN appears in the AS path but is not the first element.
-- `# announced prefixes on [RS1] differs from the ones on [RS2]` — different route servers received different prefix sets from the participant.
+- `# advertised prefixes (N) is more than # maximum prefixes (M) for IP [participant IP] from [RS name]` — the announced
+  prefix count exceeds `max_rib_prefixes`.
+- `IP [participant IP] announced default route from [RS name]` — the participant is announcing the default route (
+  `0.0.0.0/0` or `::/0`).
+- `Prefix [prefix] is in the private range for IP [participant IP] from [RS name]` — the participant is announcing a
+  private prefix.
+- `Prefix [prefix] has [next hop] as nexthop for IP [participant IP] from [RS name]` — the next hop for a prefix does
+  not match the participant IP address.
+- `Prefix [prefix] has AS Path [path] not starting with [ASN] from [RS name]` — the participant ASN appears in the AS
+  path but is not the first element.
+- `# announced prefixes on [RS1] differs from the ones on [RS2]` — different route servers received different prefix
+  sets from the participant.
 
 **Configuration:**
 
@@ -226,6 +238,19 @@ Checks are organized into three categories:
 **Failure conditions:**
 
 - `Unauthorized traffic on [RS name]` — one or more packets were classified as unauthorized by the traffic dumper.
+
+Classification rules used by the traffic dumper:
+
+- **Always unauthorized:**
+  - Any STP packet.
+- **Unauthorized when involving the participant MAC (source or destination):**
+  - The packet does not match any allowed exception listed below.
+- **Allowed exceptions (not flagged):**
+  - Traffic where the other MAC belongs to a known IXP member.
+  - IPv4 broadcast ARP packets.
+  - IPv6 Neighbor Discovery NS/NA packets.
+  - Participant-originated BGP traffic on TCP port 179.
+  - Participant-originated ICMP/ICMPv6 echo request/reply traffic.
 
 **Configuration:**
 
